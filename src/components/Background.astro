@@ -1,0 +1,18 @@
+---
+import { baseUrl } from "@/utils/functions"
+
+ const srcVideo = baseUrl('/assets/fondo.mp4')
+---
+
+<video src={srcVideo} class="am-fondo" autoplay muted loop></video>
+
+<style>
+  .am-fondo {
+    width: 100%;
+    height: 100vh;
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    object-fit: cover;
+  }
+</style>

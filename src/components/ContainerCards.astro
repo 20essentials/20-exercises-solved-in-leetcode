@@ -1,0 +1,265 @@
+---
+import { baseUrl } from '@/utils/functions';
+import ContainerButton from './ContainerButton.astro';
+
+const arrayCards = [
+  {
+    title: 'Counter',
+    web: 'https://leetcode.com/problems/counter/solutions/7134618/20ms-by-xdbgzcjrrk-48zh/',
+    id: '001'
+  },
+  {
+    title: 'To Be Or Not To Be',
+    web: 'https://leetcode.com/problems/to-be-or-not-to-be/solutions/7134624/40ms-by-xdbgzcjrrk-3di0/',
+    id: '002'
+  },
+  {
+    title: 'Counter Two ||',
+    web: 'https://leetcode.com/problems/counter-ii/solutions/7134632/50ms-by-xdbgzcjrrk-tys3/',
+    id: '003'
+  },
+  {
+    title: 'Apply transform over each Element in Array',
+    web: 'https://leetcode.com/problems/apply-transform-over-each-element-in-array/solutions/7134637/30ms-by-xdbgzcjrrk-vko3/',
+    id: '004'
+  },
+  {
+    title: 'Filter Elements from Array',
+    web: 'https://leetcode.com/problems/filter-elements-from-array/solutions/7134659/30ms-by-xdbgzcjrrk-4pn8/',
+    id: '005'
+  },
+  {
+    title: 'Array Reduce Transformation',
+    web: 'https://leetcode.com/problems/array-reduce-transformation/',
+    id: '006'
+  },
+  {
+    title: 'Function Composition',
+    web: 'https://leetcode.com/problems/function-composition/solutions/7134672/50ms-by-xdbgzcjrrk-n210/',
+    id: '007'
+  },
+  {
+    title: 'Allow one Function Call',
+    web: 'https://leetcode.com/problems/allow-one-function-call/solutions/7134676/40ms-by-xdbgzcjrrk-xuyy/',
+    id: '008'
+  },
+  {
+    title: 'Memoize',
+    web: 'https://leetcode.com/problems/memoize/solutions/7134701/250ms-by-xdbgzcjrrk-dyh9/',
+    id: '009'
+  },
+  {
+    title: 'Add Two Promises',
+    web: 'https://leetcode.com/problems/add-two-promises/solutions/7134705/50ms-by-xdbgzcjrrk-1llp/',
+    id: '010'
+  },
+  {
+    title: 'Sleep',
+    web: 'https://leetcode.com/problems/sleep/solutions/7134712/40ms-by-xdbgzcjrrk-7k1n/',
+    id: '011'
+  },
+  {
+    title: 'Timeout Cancellation',
+    web: 'https://leetcode.com/problems/timeout-cancellation/solutions/7134719/50ms-by-xdbgzcjrrk-2k9i/',
+    id: '012'
+  },
+  {
+    title: 'Interval Cancellation',
+    web: 'https://leetcode.com/problems/interval-cancellation/solutions/7134749/60ms-by-xdbgzcjrrk-82m0/',
+    id: '013'
+  },
+  {
+    title: 'Promise Time Limit',
+    web: 'https://leetcode.com/problems/promise-time-limit/solutions/7134759/60ms-by-xdbgzcjrrk-gdmo/',
+    id: '014'
+  },
+  {
+    title: 'Cache With Time Limit',
+    web: 'https://leetcode.com/problems/cache-with-time-limit/solutions/7134767/45ms-by-xdbgzcjrrk-1uqy/',
+    id: '015'
+  },
+  {
+    title: 'Debounce',
+    web: 'https://leetcode.com/problems/debounce/solutions/7134775/45ms-by-xdbgzcjrrk-nemw/',
+    id: '016'
+  },
+  {
+    title: 'Execute Asynchronous Functions in Parallel',
+    web: 'https://leetcode.com/problems/execute-asynchronous-functions-in-parallel/solutions/7134799/70ms-by-xdbgzcjrrk-9asc/',
+    id: '017'
+  },
+  {
+    title: 'Chunk Array',
+    web: 'https://leetcode.com/problems/chunk-array/solutions/7134805/50ms-by-xdbgzcjrrk-f19j/',
+    id: '018'
+  },
+  {
+    title: 'Group By',
+    web: 'https://leetcode.com/problems/group-by/solutions/7134812/110ms-by-xdbgzcjrrk-d4qs/',
+    id: '019'
+  },
+  {
+    title: 'Join Two Arrays By Id',
+    web: 'https://leetcode.com/problems/join-two-arrays-by-id/solutions/7134817/350ms-by-xdbgzcjrrk-uihc/',
+    id: '020'
+  }
+];
+---
+
+<section class='am-section'>
+  <div class='slider'>
+    {
+      arrayCards.map(({ id, web, title }, i) => (
+        <aside
+          class='item'
+          style={{ '--deg': `${(360 / arrayCards.length) * i}deg` }}
+        >
+          <img class='am-img' src={baseUrl('/assets/purple.png')} />
+          <output class='num'>{i + 1}</output>
+          <ContainerButton href={web} />
+        </aside>
+      ))
+    }
+  </div>
+</section>
+
+<style is:global>
+  .am-section {
+    min-height: 100vh;
+    display: flex;
+    flex-wrap: wrap;
+    place-items: center;
+    place-content: center;
+    position: relative;
+  }
+
+  .slider {
+    position: relative;
+    width: 19.53vmax;
+    height: 13.02vmax;
+    perspective: 6.51vmax;
+  }
+
+  .item {
+    position: absolute;
+    width: 16vmax;
+    height: 25vmax;
+    filter: hue-rotate(var(--deg));
+
+    background: transparent;
+    --percent: 4.3%;
+
+    .num {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: #fff;
+      font-size: 2vmax;
+      font-family: 'AnotherDanger';
+      font-weight: 900;
+      mix-blend-mode: overlay;
+    }
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      clip-path: polygon(
+        0% var(--percent),
+        var(--percent) 0%,
+        calc(100% - var(--percent)) 0%,
+        100% var(--percent),
+        100% calc(100% - var(--percent)),
+        calc(100% - var(--percent)) 100%,
+        var(--percent) 100%,
+        0% calc(100% - var(--percent))
+      );
+    }
+  }
+
+  .item:nth-child(5) {
+    left: 0;
+    top: 0;
+  }
+  .item:nth-child(4) {
+    left: 1.3vmax;
+    top: -1.3vmax;
+  }
+  .item:nth-child(3) {
+    left: 2.6vmax;
+    top: -2.6vmax;
+  }
+  .item:nth-child(2) {
+    left: 3.91vmax;
+    top: -3.91vmax;
+  }
+  .item:nth-child(1) {
+    left: 5.21vmax;
+    top: -5.21vmax;
+  }
+</style>
+
+<script>
+  import gsap from 'gsap';
+  import Flip from 'gsap/Flip';
+  gsap.registerPlugin(Flip);
+
+  const slider = document.querySelector('.slider') as HTMLElement;
+
+  function moveCard() {
+    const lastItem = slider.querySelector('.item:last-child') as HTMLElement;
+
+    if (slider && lastItem) {
+      lastItem.style.display = 'none'; // Oculta el último aside
+
+      const deg = lastItem.style.getPropertyValue('--deg');
+
+      // Crear un nuevo aside
+      const newItem = document.createElement('aside');
+      newItem.className = lastItem.className; // misma clase
+
+      // Copiar el contenido del último aside (img dentro)
+      newItem.innerHTML = lastItem.innerHTML;
+      newItem.style.setProperty('--deg', deg);
+
+      // Insertar el nuevo aside al inicio
+      slider.insertBefore(newItem, slider.firstChild);
+    }
+  }
+
+  document.body.addEventListener('click', e => {
+    if ((e.target as HTMLElement).matches('.main *')) return;
+    if ((e.target as HTMLElement).matches('.main')) return;
+    let state = Flip.getState('.item');
+
+    moveCard();
+
+    Flip.from(state, {
+      targets: '.item',
+      ease: 'sine.inOut',
+      absolute: true,
+      onEnter: elements => {
+        return gsap.from(elements, {
+          yPercent: 20,
+          opacity: 0,
+          ease: 'expo.out'
+        });
+      },
+      onLeave: element => {
+        return gsap.to(element, {
+          yPercent: 20,
+          xPercent: -20,
+          transformOrigin: 'bottom left',
+          opacity: 0,
+          ease: 'expo.out',
+          onComplete() {
+            // console.log('logging', element[0]);
+            slider.removeChild(element[0]);
+          }
+        });
+      }
+    });
+  });
+</script>

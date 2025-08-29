@@ -1,0 +1,88 @@
+---
+const { href } = Astro.props;
+---
+
+<a class='main' href={href} target='_blank'>
+  <div class='buttons'>
+    <div class='button_pair'>
+      <div class='btn'>
+        <button class='button4'>
+          <span class='button_text'>Go</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</a>
+
+<style>
+  .main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    position: absolute;
+    top: 70%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+    text-decoration: none;
+  }
+
+  .buttons {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .button_pair {
+    display: flex;
+  }
+
+  .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 5.21vmax;
+    height: 5.21vmax;
+    border-radius: 0.33vmax;
+    background-color: #171717;
+  }
+
+  .button4 {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    width: 94%;
+    height: 94%;
+    border: none;
+    outline: none;
+    background-color: #545251;
+    border-radius: 0.65vmax;
+    box-shadow:
+      rgba(0, 0, 0, 0.377) 0.65vmax 0.65vmax 0.52vmax,
+      #a8a6a4 0.1vmax 0.1vmax 0.07vmax 0 inset,
+      #545251 -0.21vmax -0.21vmax 0.52vmax 0 inset;
+    cursor: pointer;
+    font-family: Montserrat;
+    transition: 0.1s ease-in-out;
+  }
+
+  .button_text {
+    color: white;
+    padding-top: 0.94vmax;
+    letter-spacing: 0.08vmax;
+    font-size: 1vmax;
+    transition: 0.1s ease-in-out;
+  }
+
+  .button4:active {
+    box-shadow:
+      rgba(0, 0, 0, 0.377) 0 0 0,
+      inset 0.03vmax 0.03vmax 0.26vmax #000000,
+      #545251 -0.21vmax -0.21vmax 0.52vmax 0 inset;
+  }
+
+  .button4:active .button_text {
+    transform: translateY(0.03vmax);
+  }
+</style>
